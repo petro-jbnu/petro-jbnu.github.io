@@ -1,5 +1,16 @@
 [
   {
+    "date": "2026-11",
+    "award_ko": "우수논문상",
+    "award_en": "Excellent Award",
+    "name_ko": "2026 한국가스학회(춘계)",
+    "name_en": "2026 KIGAS Spring",
+    "recipient": "Ju, G., You, H., Lee, Y.",
+    "recipient_ko": "주관우, 유현명, 이영수",
+    "org_ko": "한국가스학회",
+    "org_en": "KIGAS"
+  },
+  {
     "date": "2026-08",
     "award_ko": "우수상",
     "award_en": "Excellent Award",
@@ -64,16 +75,5 @@
     "recipient_ko": "노현영",
     "org_ko": "한국석유공학회",
     "org_en": "KSPE"
-  },
-  {
-    "date": "2026-11",
-    "award_ko": "우수논문상",
-    "award_en": "Excellent Award",
-    "name_ko": "2026 한국가스학회(춘계)",
-    "name_en": "2026 KIGAS Spring",
-    "recipient": "Ju, G., You, H., Lee, Y.",
-    "recipient_ko": "주관우, 유현명, 이영수",
-    "org_ko": "한국가스학회",
-    "org_en": "KIGAS"
   }
 ]
