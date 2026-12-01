@@ -33,5 +33,21 @@
         "caption_en": "Oral_2"
       }
     ]
+  },
+  {
+    "date": "2026-11-12",
+    "category": "기타",
+    "title_ko": "한국가스학회 우수논문 선정 (통합과정 주관우)",
+    "title_en": "Best Paper Award at KIGAS Conference",
+    "body_ko": "본 연구실 소속 주관우 학생(통합과정)이 2026년 한국가스학회 추계학술대회에서 지난 <strong>춘계 학술대회의 우수논문으로 선정, 우수논문상을 수상</strong>하였습니다. \n\n주관우 학생은 올해 5월에 열린 <strong>2026년 한국가스학회 춘계 학술대회에서 '대수층 지질 조건에 따른 이산화탄소 주입 효율 및 안정성 극대화를 위한 다중 유정 운영 최적화 프레임워크' 라는 주제로 구두 발표를 수행</strong>하였습니다.",
+    "body_en": "Gwanwoo Ju, a student in the Integrated Ph.D. Program in our laboratory, was <strong>selected for the Best Paper Award</strong> for his presentation at the Spring Conference and <strong>received the award</strong> at the 2026 Fall Conference of the Korean Institute of Gas (KIGAS).\n\nEarlier in May, Gwanwoo Ju <strong>delivered an oral presentation at the 2026 KIGAS Spring Conference titled \"Multi-Well Operation Optimization Framework for Maximizing CO2 Injection Efficiency and Stability under Aquifer Geological Conditions.\"</strong>",
+    "thumb": "/assets/img/uploads/261112_-한국가스학회-춘계-우수논문상_주관우_1.webp",
+    "images": [
+      {
+        "image": "/assets/img/uploads/261112_-한국가스학회-춘계-우수논문상_주관우_1.webp",
+        "caption_ko": "한국가스학회 춘계 우수논문상_주관우",
+        "caption_en": "한국가스학회 춘계 우수논문상_주관우"
+      }
+    ]
   }
 ]
