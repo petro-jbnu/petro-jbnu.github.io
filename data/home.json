@@ -46,8 +46,8 @@
       "icon": "simulation",
       "title_ko": "시뮬레이션",
       "title_en": "Simulation",
-      "desc_ko": "<strong>저류층·유정·파이프라인</strong> 전 구간의 유동을 수치 모델링하여 <strong>유가스(Upstream), 이산화탄소 지중저장(GCS) 분야</strong>의 현장 문제를 해석하고 장기 거동을 예측합니다.",
-      "desc_en": "We numerically model the flow across <strong>the entire length of reservoirs, wells, and pipelines</strong> to analyze field issues and predict long-term behavior in <strong>the oil and gas (upstream) and geological CO₂ storage (GCS) sectors</strong>."
+      "desc_ko": "<strong>저류층·유정·파이프라인</strong> 전 구간의 유동을 수치 모델링하여 <strong>유가스(Upstream), 이산화탄소 지중저장(GCS), 지하수, 시추공(Borehole)</strong> 등 지하 유체 전반의 현장 문제를 해석하고 장기 거동을 예측합니다.",
+      "desc_en": "We numerically model the flow across <strong>the entire length of reservoirs, wells, and pipelines</strong> to analyze field issues and predict long-term behavior across subsurface fluids — <strong>oil and gas (upstream), geological CO₂ storage (GCS), groundwater and boreholes</strong>."
     },
     {
       "icon": "ai",
