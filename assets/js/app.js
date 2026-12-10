@@ -1293,7 +1293,7 @@
       about: { ko: "소개", en: "About", href: "about.html", i: ["GeoFlow 연구실과 연구 환경을 소개합니다.", "Who we are and how we work."],
         items: [["about.html", "연구실 소개", "About the Lab", "지도교수 · 교과목 · 진출 분야", "PI, courses and career paths"],
                 ["equipment.html", "연구실 장비", "Equipment", "실험 · 해석 장비 현황", "Lab instruments and analysis tools"]] },
-      research: { ko: "연구", en: "Research", href: "research-area.html", i: ["석유 · 가스와 CO₂ 지중저장을 잇는 연구 주제와 과제입니다.", "Research themes and funded projects across oil & gas and CO₂ storage."],
+      research: { ko: "연구", en: "Research", href: "research-area.html", i: ["석유 · 가스와 CO₂ 지중저장을 중심으로, 지하 유체 유동 전반을 다루는 연구 주제와 과제입니다.", "Research themes and funded projects in subsurface fluid flow, centered on oil & gas and CO₂ storage."],
         items: [["research-area.html", "연구 분야", "Research Areas", "석유 · 가스와 CO₂ 지중저장", "Oil & gas and CO₂ geological storage"],
                 ["research-projects.html", "프로젝트", "Projects", "분야별 연구 현황과 연구 과제", "Research by area and funded projects"]] },
       outputs: { ko: "성과 · 소식", en: "Publications · News", href: "publications.html", i: ["논문 · 발표 · 수상과 연구실 일정 · 활동을 모았습니다.", "Papers, talks, awards and lab activities."],
