@@ -18,6 +18,12 @@
     "partner": false
   },
   {
+    "name_ko": "한국농어촌공사",
+    "name_en": "Korea Rural Community Corporation (KRC)",
+    "sector": "공공",
+    "partner": false
+  },
+  {
     "name_ko": "한국지질자원연구원",
     "name_en": "Korea Institute of Geoscience and Mineral Resources (KIGAM)",
     "sector": "공공",
@@ -117,7 +123,7 @@
     "name_ko": "LNG Canada",
     "name_en": "LNG Canada",
     "sector": "국제",
-    "partner": false
+    "partner": true
   },
   {
     "name_ko": "MKS Investment",
