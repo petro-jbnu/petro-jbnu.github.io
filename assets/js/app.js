@@ -159,6 +159,13 @@
     t = t.replace(/&lt;(\/?)(strong|b|em|i|u|sub|sup|br)\s*\/?&gt;/gi, function (m, close, tag) {
       return "<" + (close || "") + tag.toLowerCase() + ">";
     });
+    /* v54: 링크 — [보일 글자](https://주소) 또는 주소를 그대로 쓰면 새 탭 링크. http(s)만 허용. */
+    t = t.replace(/\[([^\]\n]+)\]\((https?:\/\/[^\s)<"]+)\)|(https?:\/\/[^\s<"]+)/g, function (m, label, url, bare) {
+      var tail = "";
+      if (bare) { var k = bare.match(/[.,;:!?)\]'’”]+$/); if (k) { tail = k[0]; bare = bare.slice(0, -tail.length); } }
+      var href = (url || bare).replace(/"/g, "&quot;");
+      return '<a class="rlink" href="' + href + '" target="_blank" rel="noopener noreferrer">' + (label || bare) + "</a>" + tail;
+    });
     return t.replace(/\n/g, "<br/>");
   }
   /* 활동 고유 링크 키 (날짜+제목 기반 안정 해시) */
