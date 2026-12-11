@@ -674,3 +674,7 @@ header .h-20 > a.items-start > img + span { margin-top: 0 !important; }
   .sn-wrap #whatwedo { scroll-margin-top: 92px !important; }
   .sn-wrap #careers { scroll-margin-top: 110px !important; }
 }
+
+/* v54: 본문 링크(관리자 글의 [글자](주소) 또는 주소) */
+a.rlink { color: rgb(11 91 120); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; overflow-wrap: anywhere; word-break: break-all; }
+a.rlink:hover { color: rgb(8 66 88); text-decoration-thickness: 2px; }
