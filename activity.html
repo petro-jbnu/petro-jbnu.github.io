@@ -97,6 +97,13 @@
 .ac-nav a.prev{padding-right:20px}.ac-nav a.next{padding-left:20px}
 .ac-nav.ac-nav-single{grid-template-columns:1fr}.ac-nav.ac-nav-single a.next{border-left:0}
 .ac-nav a:hover .ttl{color:rgb(11 91 120)}
+/* v55: 공유 */
+.ac-share{text-align:center;margin-top:48px}
+.ac-share:empty{display:none}
+.ac-share button{display:inline-flex;align-items:center;gap:5px;padding:6px 14px;border:1px solid rgb(218 220 226);border-radius:999px;background:#fff;font:inherit;font-size:13px;font-weight:600;color:rgb(95 99 106);cursor:pointer;transition:border-color .15s,color .15s}
+.ac-share button:hover{border-color:rgb(11 91 120);color:rgb(11 91 120)}
+.ac-share button:focus-visible{outline:2px solid rgb(11 91 120);outline-offset:3px}
+.ac-share .material-symbols-outlined{font-size:15px}
 .ac-back{text-align:center;margin:40px 0 24px}
 .ac-back a{display:inline-flex;align-items:center;gap:6px;padding:10px 22px;border:1px solid rgb(197 198 205);border-radius:999px;font-size:14px;font-weight:600;color:rgb(55 58 64);text-decoration:none;transition:border-color .15s,color .15s}
 .ac-back a:hover{border-color:rgb(11 91 120);color:rgb(11 91 120)}
@@ -118,6 +125,7 @@
   .ac-rule{margin:22px auto 28px}
   .ac-body{font-size:15px;line-height:1.8}
   .ac-gallery{margin-top:32px;gap:28px}
+  .ac-share{margin-top:40px}
   .ac-zoom{max-width:100%}
   .ac-zoom img{max-height:none;border-radius:8px}
   .ac-fig figcaption{font-size:12.5px;margin-top:8px}
@@ -141,6 +149,7 @@
   </header>
   <div id="ac-body" class="ac-body"></div>
   <div id="ac-images" class="ac-gallery"></div>
+  <div id="ac-share" class="ac-share"></div>
   <nav id="ac-nav" class="ac-nav" aria-label="이전·다음 활동"></nav>
   <div class="ac-back">
     <a href="activities.html"><span class="material-symbols-outlined">list</span><span class="ko">목록으로</span><span class="en">Back to list</span></a>
