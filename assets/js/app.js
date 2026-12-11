@@ -881,6 +881,32 @@
         });
       }
 
+      // v55: 공유 — 휴대폰은 기기 공유 창(카카오톡·인스타그램 등), 지원하지 않는 브라우저는 링크 복사
+      var shareBox = document.getElementById("ac-share");
+      if (shareBox) {
+        shareBox.innerHTML = '<button type="button"><span class="material-symbols-outlined" aria-hidden="true">share</span>' + bi("공유하기", "Share") + "</button>";
+        var shareUrl = location.origin + location.pathname + "?id=" + actId(a);
+        var copyLink = function () {
+          var done = function () { toast("링크가 복사되었습니다.", "Link copied."); };
+          var legacy = function () {
+            var ta = document.createElement("textarea");
+            ta.value = shareUrl; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+            document.body.appendChild(ta); ta.select();
+            var ok = false; try { ok = document.execCommand("copy"); } catch (e) {}
+            document.body.removeChild(ta);
+            if (ok) done(); else toast("링크를 복사하지 못했습니다. 주소창의 주소를 복사해 주세요.", "Could not copy. Please copy the address bar URL.");
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(shareUrl).then(done, legacy);
+          else legacy();
+        };
+        shareBox.querySelector("button").addEventListener("click", function () {
+          var title = lang() === "ko" ? a.title_ko : (a.title_en || a.title_ko);
+          if (navigator.share) {
+            navigator.share({ title: title, url: shareUrl }).catch(function (e) { if (!e || e.name !== "AbortError") copyLink(); });
+          } else copyLink();
+        });
+      }
+
       // 이전 글(더 오래된 글) · 다음 글(더 최근 글)
       var nav = document.getElementById("ac-nav");
       if (nav) {
