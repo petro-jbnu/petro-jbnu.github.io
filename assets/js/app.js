@@ -1393,16 +1393,18 @@
     desk.addEventListener && desk.addEventListener("change", function () { if (!desk.matches) close(); });
   })();
 
-  /* ============ v48: 방문자 수 (Today / Total) ============
-     Cloudflare Worker(geoflow-visits) + D1. 같은 브라우저는 한국 시간 하루에 한 번만 셉니다.
-     처음 방문(오늘 아직 안 셈) → POST /hit(1 증가 후 숫자 받기), 이미 셈 → GET /stats(숫자만).
-     방문자 IP·쿠키는 저장하지 않으며, '오늘 셌음' 표시는 방문자 브라우저 안(localStorage)에만 남습니다. */
+  /* ============ v48 → v56: 방문자 수 (Today / Total) ============
+     Cloudflare Worker(geoflow-visits) + D1. v56부터 '접속' 단위로 셉니다:
+     창(탭)을 닫았다가 다시 들어오면 +1, 사이트 안 이동·새로고침은 셈하지 않음, 한국 시간 날짜가 바뀌면 다시 +1.
+     처음 접속(이 탭에서 오늘 아직 안 셈) → POST /hit(1 증가 후 숫자 받기), 이미 셈 → GET /stats(숫자만).
+     방문자 IP·쿠키는 저장하지 않으며, '이 탭에서 셌음' 표시는 탭을 닫으면 지워지는 sessionStorage에만 남습니다. */
   (function () {
     var VC_URL = "https://geoflow-visits.gwanwoo7835.workers.dev";
     var els = document.querySelectorAll("[data-vc]");
     if (!els.length || !window.fetch) return;
-    var KEY = "gf-visit-day";
-    function store() { try { var t = "__t"; window.localStorage.setItem(t, t); window.localStorage.removeItem(t); return window.localStorage; } catch (e) { try { return window.sessionStorage; } catch (e2) { return null; } } }
+    var KEY = "gf-visit-session";
+    try { window.localStorage.removeItem("gf-visit-day"); } catch (e) {} /* v48 하루 1회 표시 정리 */
+    function store() { try { var t = "__t"; window.sessionStorage.setItem(t, t); window.sessionStorage.removeItem(t); return window.sessionStorage; } catch (e) { return null; } }
     var st = store();
     var today = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
     var seen = null; try { seen = st && st.getItem(KEY); } catch (e) {}
