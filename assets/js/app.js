@@ -168,12 +168,38 @@
     });
     return t.replace(/\n/g, "<br/>");
   }
-  /* 활동 고유 링크 키 (날짜+제목 기반 안정 해시) */
+  /* 활동 고유 링크 키 — v57: 관리자 '고유 번호'(id)가 있으면 그 값, 없으면 날짜+제목 해시 */
   function actId(a) {
+    if (a && a.id) return String(a.id).toLowerCase();
     var s = (a.date || "") + "|" + (a.title_ko || a.title_en || "");
     var h = 5381;
     for (var i = 0; i < s.length; i++) { h = ((h << 5) + h + s.charCodeAt(i)) >>> 0; }
     return h.toString(36);
+  }
+  /* v57: 연구실 소식 조회수 — Worker /view(상세에서 열 때마다 +1), /views(목록·홈 읽기) */
+  var VIEWS_URL = "https://geoflow-visits.gwanwoo7835.workers.dev";
+  var viewsMap = {};
+  function viewsHtml(id) {
+    return '<span class="views" data-views="' + esc(id) + '" hidden><span class="material-symbols-outlined" aria-hidden="true">visibility</span><span class="vn"></span></span>';
+  }
+  function fillViews(map) {
+    for (var k in map) viewsMap[k] = map[k];
+    document.querySelectorAll("[data-views]").forEach(function (e) {
+      var id = e.getAttribute("data-views");
+      if (!(id in viewsMap)) return;
+      var n = Number(viewsMap[id]) || 0;
+      e.querySelector(".vn").textContent = n.toLocaleString("en-US");
+      e.setAttribute("title", (lang() === "ko" ? "조회수 " : "Views ") + n);
+      e.setAttribute("aria-label", (lang() === "ko" ? "조회수 " : "Views ") + n);
+      e.hidden = false;
+    });
+  }
+  function loadViews(ids) {
+    if (!ids.length || !window.fetch) return;
+    fetch(VIEWS_URL + "/views?ids=" + ids.map(encodeURIComponent).join(","), { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
+      .then(function (d) { if (d && d.views) fillViews(d.views); })
+      .catch(function () {});
   }
   function offlineNotice(el) {
     el.innerHTML = '<div class="bg-surface-container rounded-lg p-md font-body-md text-[14px] text-on-surface-variant">' +
@@ -319,7 +345,7 @@
     var href = "activity.html?id=" + actId(a);
     return '<a href="' + href + '" class="block py-sm border-b border-outline-variant/40 last:border-0 group">' +
       '<div class="flex items-center gap-xs mb-1">' + catBadge(a.category || "기타") +
-      '<time class="font-data-tabular text-[12.5px] text-on-surface-variant">' + esc(a.date) + "</time></div>" +
+      '<time class="font-data-tabular text-[12.5px] text-on-surface-variant">' + esc(a.date) + "</time>" + viewsHtml(actId(a)) + "</div>" +
       '<h4 class="font-body-md text-[15px] font-bold text-on-surface leading-snug group-hover:text-primary transition-colors">' + bi(esc(a.title_ko), esc(a.title_en || a.title_ko)) + "</h4>" +
       "</a>";
   }
@@ -332,7 +358,7 @@
   function homeActItem(a, i) {
     var href = "activity.html?id=" + actId(a), src = actThumb(a);
     var ph = src ? '<img src="' + esc(src) + '" alt="" loading="lazy"/>' : '<img class="hu-logo" src="assets/img/geoflow-mark.png" alt=""/>';
-    var meta = '<span class="hu-meta">' + catBadge(a.category || "기타") + '<time>' + esc(a.date) + "</time></span>";
+    var meta = '<span class="hu-meta">' + catBadge(a.category || "기타") + '<time>' + esc(a.date) + "</time>" + viewsHtml(actId(a)) + "</span>";
     var title = '<span class="hu-at">' + bi(esc(a.title_ko), esc(a.title_en || a.title_ko)) + "</span>";
     if (i === 0) return '<a href="' + href + '" class="hu-act hu-act-lg"><span class="hu-ph">' + ph + "</span>" + meta + title + "</a>";
     return '<a href="' + href + '" class="hu-act hu-act-sm"><span class="hu-ph">' + ph + '</span><span class="hu-sm-b">' + meta + title + "</span></a>";
@@ -343,12 +369,14 @@
     loadLists({ items: "activities" }, function (data) {
       var items = (data.items || []).slice().sort(function (a, b) { return a.date < b.date ? 1 : -1; });
       if (homeAct) homeAct.innerHTML = items.slice(0, 3).map(homeActItem).join("");
+      loadViews((actList ? items : items.slice(0, 3)).map(actId));
       if (actList) {
         document.querySelectorAll('[data-n="acts"]').forEach(function (e) { e.textContent = items.length; });
         function paint(cat) {
           var f = cat === "전체" ? items : items.filter(function (a) { return (a.category || "기타") === cat; });
           actList.innerHTML = f.length ? f.map(function (a) { return activityItem(a, false); }).join("")
             : '<p class="font-body-md text-on-surface-variant py-md">' + bi("해당 분류의 게시물이 없습니다.", "No posts in this category.") + "</p>";
+          fillViews({});
         }
         paint("전체");
         document.querySelectorAll(".act-filter").forEach(function (btn) {
@@ -825,7 +853,19 @@
       var a = items[idx];
       if (!a) return;
       document.getElementById("ac-meta").innerHTML = catBadge(a.category || "기타") +
-        '<span class="dot" aria-hidden="true"></span><time datetime="' + esc(a.date) + '">' + esc(a.date) + "</time>";
+        '<span class="dot" aria-hidden="true"></span><time datetime="' + esc(a.date) + '">' + esc(a.date) + "</time>" +
+        '<span class="dot" aria-hidden="true" data-views-dot hidden></span>' + viewsHtml(actId(a));
+      /* v57: 이 글을 열 때마다 조회수 +1 (새로고침 포함) */
+      if (window.fetch) {
+        fetch(VIEWS_URL + "/view?id=" + encodeURIComponent(actId(a)), { method: "POST", cache: "no-store" })
+          .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
+          .then(function (d) {
+            if (!d || !d.id) return;
+            var m = {}; m[d.id] = d.n; fillViews(m);
+            var dot = document.querySelector("[data-views-dot]"); if (dot) dot.hidden = false;
+          })
+          .catch(function () {});
+      }
       acTitle.innerHTML = bi(esc(a.title_ko), esc(a.title_en || a.title_ko));
       var t = document.querySelector("title");
       if (t) {
