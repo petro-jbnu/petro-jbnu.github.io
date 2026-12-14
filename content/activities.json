@@ -6,7 +6,8 @@
     "title_en": "Welcome to GeoFlow Engineering Laboratory website",
     "body_ko": "<strong>전북대학교 지하유체유동연구실</strong> 홈페이지가 개설되었습니다. \n\n다양한 연구실 소식과 연구 현황 등을 공유할 예정이니, 관심 있는 학생들의 많은 지원 바랍니다 😊\n\n<strong>*학부연구생/연구실 투어 등 궁금한 사항은 교수님 또는 대표 학생에게 연락</strong>주세요!",
     "body_en": "As of September 1, 2026, the <strong>Jeonbuk National University GeoFlow Laboratory</strong> website has been launched and is now being operated 🎉\nWe plan to share various lab news and research updates, so we ask for your active interest 😃\n\n\n\n*The existing 'Jeonbuk National University Petroleum Engineering Laboratory' has been renamed to the 'GeoFlow Laboratory' 😊",
-    "images": []
+    "images": [],
+    "id": "gx4il6"
   },
   {
     "date": "2026-10-30",
@@ -32,7 +33,8 @@
         "caption_ko": "Oral_2",
         "caption_en": "Oral_2"
       }
-    ]
+    ],
+    "id": "808uhg"
   },
   {
     "date": "2026-11-12",
@@ -48,7 +50,8 @@
         "caption_ko": "한국가스학회 춘계 우수논문상_주관우",
         "caption_en": "한국가스학회 춘계 우수논문상_주관우"
       }
-    ]
+    ],
+    "id": "1hkitix"
   },
   {
     "date": "2026-12-11",
@@ -64,6 +67,7 @@
         "caption_ko": "『탄소중립과 석탄층 - CO₂저장』(구미서관)",
         "caption_en": ""
       }
-    ]
+    ],
+    "id": "15gwu60"
   }
 ]
