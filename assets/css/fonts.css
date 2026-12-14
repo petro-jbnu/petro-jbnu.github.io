@@ -678,3 +678,10 @@ header .h-20 > a.items-start > img + span { margin-top: 0 !important; }
 /* v54: 본문 링크(관리자 글의 [글자](주소) 또는 주소) */
 a.rlink { color: rgb(11 91 120); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; overflow-wrap: anywhere; word-break: break-all; }
 a.rlink:hover { color: rgb(8 66 88); text-decoration-thickness: 2px; }
+
+/* v57: 연구실 소식 조회수(눈 아이콘) */
+.views { display: inline-flex; align-items: center; gap: 3px; margin-left: 2px; font-size: 12.5px; line-height: 1; color: rgb(107 114 128); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.views[hidden], [data-views-dot][hidden] { display: none !important; }
+.views .material-symbols-outlined { font-size: 15px; line-height: 1; }
+.ac-meta .views { font-size: 14px; margin-left: 0; }
+.ac-meta .views .material-symbols-outlined { font-size: 17px; }
