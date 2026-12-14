@@ -276,6 +276,11 @@ collections:
       name: caption_en
       widget: string
       required: false
+  - label: 고유 번호 (자동 — 공유 주소·조회수에 사용)
+    name: id
+    widget: uuid
+    use_b32_encoding: true
+    hint: 새 소식을 만들면 자동으로 정해지며 바꿀 수 없습니다. 이 번호가 바뀌면 공유된 주소와 조회수가 이어지지 않습니다.
   sortable_fields:
     fields:
     - date
