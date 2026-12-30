@@ -21,9 +21,9 @@
     "image": ""
   },
   {
-    "name_ko": "워크스테이션 (128 core)",
-    "name_en": "Workstations (128 core)",
-    "desc_ko": "저류층·파이프라인 시뮬레이션과 머신러닝 모델 학습을 위한 고성능 전산 자원입니다.",
+    "name_ko": "고성능 워크스테이션",
+    "name_en": "Workstations",
+    "desc_ko": "SLB, CMG 사의 저류층·파이프라인 시뮬레이터 요구 스펙을 상회하는 고성능 연산 자원입니다. 2대 보유 중입니다.",
     "desc_en": "High-performance computing resources for reservoir/pipeline simulation and machine-learning model training.",
     "image": ""
   }
